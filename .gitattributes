@@ -1,0 +1,4 @@
+*.s linguist-language=Assembly
+*.inc linguist-language=Assembly
+*.webp binary
+*.tar.xz binary

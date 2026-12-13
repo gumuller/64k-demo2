@@ -105,10 +105,16 @@ dist/riptide.png: riptide | dist
 		$(FFMPEG) $(RAWVIDEO) -i pipe:0 -vf 'scale=480:270:flags=lanczos,tile=3x4:padding=4:margin=4' -frames:v 1 $@
 
 release: dist/riptide-linux-x86_64.tar.xz
-dist/riptide-linux-x86_64.tar.xz: riptide FILE_ID.DIZ README.md Makefile $(SOURCES) tests/controls.s | dist
-	tar --owner=0 --group=0 --numeric-owner --mtime=@0 --transform='s,^,riptide/,' -cf - $^ | xz -9e -c > $@
+# Leave out the online gallery and download link in the unpacked edition.
+build/README.md: README.md Makefile | build
+	sed '/<!-- repository -->/,/<!-- \/repository -->/d' $< > $@
+
+dist/riptide-linux-x86_64.tar.xz: riptide FILE_ID.DIZ build/README.md Makefile $(SOURCES) tests/controls.s | dist
+	tar --owner=0 --group=0 --numeric-owner --mtime=@0 --mode='u+rwX,go+rX,go-w' \
+		--transform='s,^build/README.md$$,README.md,;s,^,riptide/,' -cf - $^ | xz -9e -c > $@
 	wc -c $@
 
 clean:
 	rm -f riptide build/riptide.o build/riptide.dbg build/controls.o build/controls build/undercurrent.f32 build/movie.mp4
-	rm -f build/shots.txt $(CLIPS) $(addsuffix .tmp.mp4,$(CLIPS))
+	rm -f build/README.md build/shots.txt $(CLIPS) $(addsuffix .tmp.mp4,$(CLIPS))
+	rm -f build/figures build/figures.o build/pass-{1,2,3}.webp

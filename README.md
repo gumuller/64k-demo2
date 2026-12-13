@@ -1,13 +1,23 @@
 # RIPTIDE
 
-A 64K demoscene intro for x86-64 Linux. **2 minutes 12 seconds** of
-software-rendered effects with an original 160 BPM track, *Undercurrent*.
-The executable generates every pixel and sound at run time, including the
-type, textures and drum kit. You can move `riptide` out of this directory
-and run it on its own.
+A 64K demoscene intro written in **x86-64 assembly** for Linux.
+Eleven movements in **2 minutes 12 seconds**, set to *Undercurrent*,
+an original 160 BPM track. The 58,760-byte executable generates every
+pixel and sound, including the type, textures and drum kit.
 
 **Contains flashing lights, rapid zooms and loud music.**
 
+<!-- repository -->
+[![Chrome RIPTIDE logo, particle braid, black sun, ocean, Julia spiral and galaxy](docs/images/riptide.webp)](docs/MAKING-OF.md)
+
+**[Download the Linux demo and source](release/riptide-linux-x86_64.tar.xz?raw=true)** ·
+**[Read the illustrated making-of](docs/MAKING-OF.md)** ·
+[Jump to the cue sheet](#cue-sheet)
+
+Extract the download and open the resulting `riptide` directory.
+If you cloned the repository, run [`make`](#build-and-check) first.
+
+<!-- /repository -->
 ## Play
 
 ```sh
@@ -19,7 +29,7 @@ The first command starts fullscreen. The second runs in a resizable
 window. The player needs AVX2, FMA, glibc and SDL2. It draws at 960 × 540
 and scales to fit the display. Allow about 200 MiB of working memory
 plus the SDL driver. The 64 KiB limit applies to the complete ELF on disk,
-including its headers.
+including its headers. The executable needs no asset files.
 
 | Key | Action |
 | --- | --- |
