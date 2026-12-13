@@ -1,0 +1,16 @@
++--------------------------------------+
+|     R I P T I D E    /    6 4 K      |
++--------------------------------------+
+| A two minute dive into liquid light. |
+|                                      |
+|    Linux x86-64   AVX2 + FMA   SDL2  |
+|    100% assembly   960x540   02:12   |
+|    UNDERCURRENT   F minor   160 BPM  |
+|                                      |
+| ./riptide       fullscreen           |
+| ./riptide -w    windowed             |
+| Space pauses. Esc quits.             |
+| Flashing lights and loud music.      |
++--------------------------------------+
+|         LONG LIVE THE SCENE          |
++--------------------------------------+
